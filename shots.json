@@ -1,0 +1,6 @@
+[
+  { "name": "1-sunset-cover.jpg", "query": "?shot=cover" },
+  { "name": "2-dawn-delivery.jpg", "query": "?shot=day" },
+  { "name": "3-night-runway.jpg", "query": "?shot=night" },
+  { "name": "4-mission-menu.jpg", "query": "?shot=menu" }
+]
