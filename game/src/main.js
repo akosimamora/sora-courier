@@ -20,6 +20,14 @@ function resize() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 window.addEventListener("resize", resize); resize();
+// Losing the tab mid-sortie should not drain the clock or the fuel tank:
+// auto-pause on hide, and let the pilot resume deliberately with P.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && screen === "fly" && !paused) {
+    paused = true;
+    statusEl.textContent = "Paused — press P to resume your sortie.";
+  }
+});
 
 const params = new URLSearchParams(location.search);
 const shotMode = params.get("shot");
@@ -31,6 +39,9 @@ let score = 0, ringsHit = 0, combo = 0, timeLeft = mission.time, elapsed = 0;
 let particles = [], popups = [], shake = 0, result = null, paused = false, muted = false;
 let menuHover = -1, resultButtons = [], menuCards = [];
 const keys = new Set(); let drag = null;
+// A key released outside the window never fires keyup here; without this the
+// throttle or bank can stick on after alt-tabbing back into the sortie.
+window.addEventListener("blur", () => { keys.clear(); drag = null; });
 
 function startMission(m) {
   mission = m; route = buildRoute(m); plane = createPlane(m);
